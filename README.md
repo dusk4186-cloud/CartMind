@@ -369,4 +369,7 @@ CartMind processes customer feedback through its 3-task LangGraph pipeline runni
 * **Rule-Based Input Sanitizer:** The two-step security filter relies on keyword heuristics and regular expressions calibrated to common prompt injection and exfiltration patterns. Novel semantic jailbreaks, evasive rephrasing, or non-English probes may bypass keyword detection. In a production environment, this heuristic layer should be backed by a dedicated guardrail classifier (e.g., Llama Guard).
 * **Curated Mock Backend:** Product catalogue entries, stock levels, pricing, and customer reviews are served from a curated in-memory mock dataset rather than an active warehouse management system.
 * **Simulated Ticketing Actions:** Escalation actions for ServiceNow, Jira, and customer support emails generate structured mock payloads rather than dispatching to live enterprise ticketing APIs.
-* **AI-Assisted Build:** Built with AI assistance.
+
+---
+
+<sub>Built with AI assistance.</sub>
