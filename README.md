@@ -1,6 +1,7 @@
 # CartMind — Agentic AI E-Commerce Shopping & Feedback Assistant
 
 [![Live Demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://cartmind-ldonwp6c2dyc9unjjfedck.streamlit.app/)
+[![Vercel](https://img.shields.io/badge/Vercel-Live%20Frontend-black.svg?logo=vercel)](https://frontend-beta-green-31.vercel.app/)
 [![Next.js](https://img.shields.io/badge/Next.js-16+-yellow.svg)](https://nextjs.org/)
 [![TailwindCSS](https://img.shields.io/badge/TailwindCSS-v4-06B6D4.svg)](https://tailwindcss.com/)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
@@ -9,8 +10,8 @@
 [![LangSmith](https://img.shields.io/badge/LangSmith-Tracing-0052FF.svg)](https://smith.langchain.com/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688.svg)](https://fastapi.tiangolo.com/)
 
-> 🚀 **Live Cloud Demo:** **[cartmind-ldonwp6c2dyc9unjjfedck.streamlit.app](https://cartmind-ldonwp6c2dyc9unjjfedck.streamlit.app/)**  
-> 🎨 **Modern Next.js Frontend:** Located in `frontend/` (Tailwind CSS, Inter font, 8px grid, accessible dark theme, Vercel-ready).
+> 🚀 **Live Next.js Frontend (Vercel):** **[frontend-beta-green-31.vercel.app](https://frontend-beta-green-31.vercel.app/)** *(backed by Render FastAPI — first load after idle may take ~60s to wake)*  
+> 🎨 **Live Streamlit Demo:** **[cartmind-ldonwp6c2dyc9unjjfedck.streamlit.app](https://cartmind-ldonwp6c2dyc9unjjfedck.streamlit.app/)**
 
 An **Agentic AI** shopping and customer experience assistant built with **LangChain**, **LangGraph**, **Google Gemini**, **Groq (Llama 3.3 70B)**, and a **FastAPI** backend.
 
@@ -248,11 +249,12 @@ CartMind includes a pre-configured [`render.yaml`](render.yaml) blueprint:
 5. Click **Apply**. Render builds and deploys your FastAPI backend with a live HTTPS URL (e.g., `https://cartmind-backend.onrender.com`).
 
 ### Deploying the Next.js Frontend to Vercel
+- **Live Deployment:** **[https://frontend-beta-green-31.vercel.app/](https://frontend-beta-green-31.vercel.app/)**
 1. Sign in to [Vercel](https://vercel.com) and click **Add New Project**.
 2. Select your CartMind repository.
 3. Configure the **Root Directory** as `frontend`.
-4. Under **Environment Variables**, add:
-   - `NEXT_PUBLIC_API_URL`: Your deployed Render backend URL (e.g. `https://cartmind-backend.onrender.com`).
+4. Under **Environment Variables**, add (as **Config**):
+   - `NEXT_PUBLIC_API_URL`: Your deployed Render backend URL (e.g. `https://cartmind-backend-ykjv.onrender.com`).
 5. Click **Deploy**. Vercel will build and host your Next.js application.
 
 ### Running via Docker Container
