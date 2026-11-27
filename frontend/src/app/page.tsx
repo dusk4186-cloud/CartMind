@@ -35,7 +35,7 @@ export default function Home() {
         setGeneralError(null);
       } else {
         setGeneralError(
-          `FastAPI backend at ${BASE_URL} is unreachable or waking up from sleep. Please wait ~30s and click Retry.`
+          `FastAPI backend at ${BASE_URL} is waking up from Render sleep (can take up to ~60s). Retrying automatically...`
         );
       }
     } catch {
@@ -52,11 +52,11 @@ export default function Home() {
     initialize();
   }, [initialize]);
 
-  // Auto-retry while Render free-tier backend wakes up from sleep
+  // Auto-retry while Render free-tier backend wakes up from sleep (~50-60s)
   useEffect(() => {
     if (isBackendOnline) return;
     let attempts = 0;
-    const maxAttempts = 6;
+    const maxAttempts = 14;
     const timer = setInterval(() => {
       attempts += 1;
       if (attempts > maxAttempts) {
