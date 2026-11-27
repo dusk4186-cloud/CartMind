@@ -8,6 +8,7 @@ export interface ErrorBannerProps {
   type?: "error" | "warning" | "info";
   title?: string;
   onDismiss?: () => void;
+  onRetry?: () => void;
 }
 
 export function ErrorBanner({
@@ -15,6 +16,7 @@ export function ErrorBanner({
   type = "error",
   title,
   onDismiss,
+  onRetry,
 }: ErrorBannerProps) {
   if (!message) return null;
 
@@ -48,16 +50,27 @@ export function ErrorBanner({
           <span className="leading-snug">{message}</span>
         </div>
       </div>
-      {onDismiss && (
-        <button
-          type="button"
-          onClick={onDismiss}
-          className={`p-1 rounded transition-colors focus-visible:outline-none focus-visible:ring-2 ${styles.btn}`}
-          aria-label="Dismiss banner"
-        >
-          <X className="w-4 h-4" />
-        </button>
-      )}
+      <div className="flex items-center gap-2 shrink-0 ml-3">
+        {onRetry && (
+          <button
+            type="button"
+            onClick={onRetry}
+            className="rounded-md border border-current/25 px-2.5 py-1 text-xs font-medium transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2"
+          >
+            Retry
+          </button>
+        )}
+        {onDismiss && (
+          <button
+            type="button"
+            onClick={onDismiss}
+            className={`p-1 rounded transition-colors focus-visible:outline-none focus-visible:ring-2 ${styles.btn}`}
+            aria-label="Dismiss banner"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        )}
+      </div>
     </div>
   );
 }

@@ -52,6 +52,22 @@ export default function Home() {
     initialize();
   }, [initialize]);
 
+  // Auto-retry while Render free-tier backend wakes up from sleep
+  useEffect(() => {
+    if (isBackendOnline) return;
+    let attempts = 0;
+    const maxAttempts = 6;
+    const timer = setInterval(() => {
+      attempts += 1;
+      if (attempts > maxAttempts) {
+        clearInterval(timer);
+        return;
+      }
+      initialize();
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [isBackendOnline, initialize]);
+
   // Handle chat message submit
   const handleSendMessage = async (userPrompt: string) => {
     if (!userPrompt.trim()) return;
@@ -145,6 +161,7 @@ export default function Home() {
             type="warning"
             title="Connection Notice"
             message={generalError}
+            onRetry={initialize}
             onDismiss={() => setGeneralError(null)}
           />
         </div>
