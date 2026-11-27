@@ -1,7 +1,12 @@
 import { Product, SentimentAnalysisResult, BatchAnalysisResult } from "./types";
 
-export const BASE_URL =
+export const CONFIGURED_BACKEND_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+
+// Use same-origin Next.js rewrite (/backend) in the browser to avoid
+// cross-origin / Brave Shields / ad-blocker issues against *.onrender.com.
+export const BASE_URL =
+  typeof window !== "undefined" ? "/backend" : CONFIGURED_BACKEND_URL;
 
 export async function checkBackendHealth(): Promise<{
   online: boolean;
@@ -29,12 +34,13 @@ export async function checkBackendHealth(): Promise<{
 
 export async function fetchProducts(category?: string): Promise<Product[]> {
   try {
-    const url = new URL(`${BASE_URL}/api/products`);
-    url.searchParams.set("limit", "50");
+    const params = new URLSearchParams({ limit: "50" });
     if (category && category !== "All") {
-      url.searchParams.set("category", category);
+      params.set("category", category);
     }
-    const res = await fetch(url.toString(), { cache: "no-store" });
+    const res = await fetch(`${BASE_URL}/api/products?${params.toString()}`, {
+      cache: "no-store",
+    });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     return data.products || [];

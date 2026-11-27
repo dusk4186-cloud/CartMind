@@ -7,7 +7,12 @@ import { ChatArea } from "../components/ChatArea";
 import { SentimentTab } from "../components/SentimentTab";
 import { ErrorBanner } from "../components/ErrorBanner";
 import { Product, ChatMessage } from "../lib/types";
-import { BASE_URL, checkHealth, getProducts, sendChatMessage } from "../lib/api";
+import {
+  CONFIGURED_BACKEND_URL,
+  checkHealth,
+  getProducts,
+  sendChatMessage,
+} from "../lib/api";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<"assistant" | "feedback">("assistant");
@@ -35,7 +40,7 @@ export default function Home() {
         setGeneralError(null);
       } else {
         setGeneralError(
-          `FastAPI backend at ${BASE_URL} is waking up from Render sleep (can take up to ~60s). Retrying automatically...`
+          `FastAPI backend at ${CONFIGURED_BACKEND_URL} is waking up from Render sleep (can take up to ~60s). Retrying automatically...`
         );
       }
     } catch {
