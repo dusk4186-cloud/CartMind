@@ -58,27 +58,21 @@ body {
 /* Markdown Table Styling — Crisp Monochromatic Hairline Borders */
 .markdown-content table {
   width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  margin-top: 16px;
-  margin-bottom: 24px;
-  border-radius: 8px;
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  font-size: 13.5px;
+  border-collapse: collapse;
+  font-size: 13px;
 }
 
 .markdown-content th {
   background-color: #16161a;
   color: #fafafa;
   font-weight: 600;
-  padding: 10px 14px;
+  padding: 10px 12px;
   text-align: left;
   border-bottom: 1px solid var(--color-border);
 }
 
 .markdown-content td {
-  padding: 10px 14px;
+  padding: 10px 12px;
   border-bottom: 1px solid var(--color-border-subtle);
   color: #d4d4d8;
   vertical-align: top;
@@ -102,8 +96,8 @@ body {
 .markdown-content h3 {
   color: #fafafa;
   font-weight: 600;
-  margin-top: 18px;
-  margin-bottom: 10px;
+  margin-top: 16px;
+  margin-bottom: 8px;
   letter-spacing: -0.01em;
 }
 
@@ -123,6 +117,10 @@ body {
 .markdown-content ol {
   margin-left: 20px;
   margin-bottom: 12px;
+}
+
+.markdown-content > *:last-child {
+  margin-bottom: 0;
 }
 
 .markdown-content li {

@@ -12,10 +12,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "CartMind — Agentic AI Shopping & Customer Experience",
   description:
-    "Production-grade Agentic AI shopping assistant with LangChain ReAct loops, LangGraph sentiment triage on Groq, and real-time product comparisons.",
-  icons: {
-    icon: "/favicon.ico",
-  },
+    "Agentic AI shopping assistant with LangChain ReAct loops, LangGraph sentiment triage on Groq, and product comparisons.",
 };
 
 export default function RootLayout({

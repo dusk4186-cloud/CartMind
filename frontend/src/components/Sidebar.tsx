@@ -11,7 +11,6 @@ import {
   XCircle,
   MessageSquarePlus,
   ChevronDown,
-  Sparkles,
 } from "lucide-react";
 
 interface SidebarProps {
@@ -57,23 +56,23 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const renderStockBadge = (status: string, quantity: number) => {
     if (status === "in_stock") {
       return (
-        <span className="inline-flex items-center gap-1 rounded-md border border-emerald-500/20 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-400">
-          <CheckCircle2 className="h-2.5 w-2.5" />
+        <span className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-md border border-emerald-500/20 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-400">
+          <CheckCircle2 className="h-2.5 w-2.5 shrink-0" />
           <span>In Stock ({quantity})</span>
         </span>
       );
     }
     if (status === "low_stock") {
       return (
-        <span className="inline-flex items-center gap-1 rounded-md border border-amber-500/20 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-medium text-amber-400">
-          <AlertCircle className="h-2.5 w-2.5" />
+        <span className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-md border border-amber-500/20 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-medium text-amber-400">
+          <AlertCircle className="h-2.5 w-2.5 shrink-0" />
           <span>Low Stock ({quantity})</span>
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1 rounded-md border border-rose-500/20 bg-rose-500/10 px-1.5 py-0.5 text-[10px] font-medium text-rose-400">
-        <XCircle className="h-2.5 w-2.5" />
+      <span className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-md border border-rose-500/20 bg-rose-500/10 px-1.5 py-0.5 text-[10px] font-medium text-rose-400">
+        <XCircle className="h-2.5 w-2.5 shrink-0" />
         <span>Out of Stock</span>
       </span>
     );
@@ -227,14 +226,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
               </div>
             ))
           )}
-        </div>
-
-        {/* Footer info */}
-        <div className="shrink-0 border-t border-[#27272a] bg-[#09090b] p-3 text-center text-[10px] text-zinc-500">
-          <span className="flex items-center justify-center gap-1">
-            <Sparkles className="h-3 w-3 text-zinc-400" />
-            <span>FastAPI Catalog • Live In-Memory SQLite</span>
-          </span>
         </div>
       </aside>
     </>

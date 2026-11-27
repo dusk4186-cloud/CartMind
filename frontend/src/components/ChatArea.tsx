@@ -86,7 +86,11 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
   return (
     <div className="relative flex flex-1 min-h-0 h-full flex-col overflow-hidden bg-[#09090b]">
       {/* Top Action Bar */}
-      <div className="flex h-11 shrink-0 items-center justify-between border-b border-[#27272a] bg-[#121215]/80 px-4">
+      <div
+        className={`flex h-11 shrink-0 items-center justify-between border-b border-[#27272a] bg-[#121215]/80 px-4 ${
+          messages.length === 0 ? "lg:hidden" : ""
+        }`}
+      >
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -96,10 +100,6 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
             <PanelLeft className="h-3.5 w-3.5" />
             <span>Catalogue</span>
           </button>
-          <div className="hidden items-center gap-1.5 text-xs text-zinc-400 sm:flex">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            <span>ReAct Agent (Gemini Flash + Groq LPU Fallback)</span>
-          </div>
         </div>
 
         {messages.length > 0 && (
@@ -117,7 +117,7 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
 
       {/* Main Content Area */}
       <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 lg:p-8">
-        <div className="mx-auto max-w-3xl space-y-5">
+        <div className="mx-auto max-w-4xl space-y-5">
           {messages.length === 0 ? (
             /* Empty State / Hero with Centered Custom Prompt Field */
             <div className="flex flex-col items-center justify-center text-center py-6 sm:py-10">
@@ -199,10 +199,10 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
                 )}
 
                 <div
-                  className={`group relative max-w-[85%] sm:max-w-[75%] rounded-xl px-4 py-3 shadow-sm ${
+                  className={`group relative min-w-0 rounded-xl px-4 py-3 shadow-sm ${
                     message.role === "user"
-                      ? "border border-zinc-700/70 bg-zinc-800 text-zinc-100"
-                      : "border border-zinc-800/90 bg-[#121215] text-zinc-200"
+                      ? "max-w-[85%] sm:max-w-[75%] border border-zinc-700/70 bg-zinc-800 text-zinc-100"
+                      : "max-w-[92%] sm:max-w-[90%] border border-zinc-800/90 bg-[#121215] text-zinc-200 overflow-hidden"
                   }`}
                 >
                   {/* Security blocked warning */}
@@ -215,7 +215,16 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
 
                   {/* Message Content */}
                   <div className="markdown-content text-sm leading-relaxed">
-                    <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                    <ReactMarkdown
+                      remarkPlugins={[remarkGfm]}
+                      components={{
+                        table: ({ ...props }) => (
+                          <div className="my-4 w-full overflow-x-auto rounded-lg border border-zinc-800">
+                            <table {...props} />
+                          </div>
+                        ),
+                      }}
+                    >
                       {message.content}
                     </ReactMarkdown>
                   </div>
@@ -281,7 +290,7 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
         <div className="shrink-0 border-t border-[#27272a] bg-[#121215] p-3 sm:p-4 z-20">
           <form
             onSubmit={handleSubmit}
-            className="mx-auto flex max-w-3xl flex-col"
+            className="mx-auto flex max-w-4xl flex-col"
           >
             <div className="relative flex items-center rounded-xl border border-zinc-800 bg-[#09090b] p-1.5 transition-all focus-within:border-zinc-500">
               <textarea
