@@ -7,7 +7,7 @@ import { ChatArea } from "../components/ChatArea";
 import { SentimentTab } from "../components/SentimentTab";
 import { ErrorBanner } from "../components/ErrorBanner";
 import { Product, ChatMessage } from "../lib/types";
-import { checkHealth, getProducts, sendChatMessage } from "../lib/api";
+import { BASE_URL, checkHealth, getProducts, sendChatMessage } from "../lib/api";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<"assistant" | "feedback">("assistant");
@@ -35,7 +35,7 @@ export default function Home() {
         setGeneralError(null);
       } else {
         setGeneralError(
-          "FastAPI backend is offline. Ensure the backend server is running on http://127.0.0.1:8000."
+          `FastAPI backend at ${BASE_URL} is unreachable or waking up from sleep. Please wait ~30s and click Retry.`
         );
       }
     } catch {
