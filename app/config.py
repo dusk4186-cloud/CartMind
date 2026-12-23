@@ -47,8 +47,11 @@ class AgentConfig:
     @classmethod
     def get_fastapi_base_url(cls) -> str:
         """Returns URL of the running FastAPI mock e-commerce backend."""
-        base_url = os.getenv("FASTAPI_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
-        return base_url
+        explicit_url = os.getenv("FASTAPI_BASE_URL")
+        if explicit_url and explicit_url.strip():
+            return explicit_url.strip().rstrip("/")
+        port = os.getenv("PORT", "8000").strip() or "8000"
+        return f"http://127.0.0.1:{port}"
 
     @classmethod
     def get_max_iterations(cls) -> int:
