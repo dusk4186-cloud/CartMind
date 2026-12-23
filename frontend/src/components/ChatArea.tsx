@@ -33,6 +33,51 @@ const SAMPLE_PROMPTS = [
   "Is the Woodland Hunter wallet currently in stock?",
 ];
 
+interface ParsedMessage {
+  body: string;
+  heading: string | null;
+  followUps: { display: string; query: string }[];
+}
+
+function splitFollowUps(content: string): ParsedMessage {
+  const match = content.match(
+    /(?:^|\n)\s*\*{0,2}(Would you like to know more about:?)\*{0,2}\s*\n+([\s\S]*)$/i
+  );
+  if (!match || match.index === undefined) {
+    return { body: content, heading: null, followUps: [] };
+  }
+
+  const lines = match[2]
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  const items: { display: string; query: string }[] = [];
+  for (const line of lines) {
+    if (!/^[-*•]\s+/.test(line)) {
+      return { body: content, heading: null, followUps: [] };
+    }
+    const display = line
+      .replace(/^[-*•]\s+/, "")
+      .replace(/\*\*/g, "")
+      .trim();
+    const cleanText = display.replace(/[^\p{L}\p{N}\s&.,'/-]+/gu, "").trim();
+    if (display) {
+      items.push({
+        display,
+        query: `Tell me more about ${cleanText || display}`,
+      });
+    }
+  }
+
+  if (items.length === 0) {
+    return { body: content, heading: null, followUps: [] };
+  }
+
+  const body = content.slice(0, match.index).trimEnd();
+  return { body, heading: match[1].replace(/:$/, "") + ":", followUps: items };
+}
+
 export const ChatArea: React.FC<ChatAreaProps> = ({
   messages,
   isLoading,
@@ -213,26 +258,58 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
                   )}
 
                   {/* Message Content */}
-                  <div
-                    className={`markdown-content text-sm leading-relaxed ${
-                      message.role === "user"
-                        ? "text-zinc-50 [&_p]:text-zinc-50 [&_strong]:text-white [&_code]:bg-zinc-700 [&_code]:text-zinc-100"
-                        : ""
-                    }`}
-                  >
-                    <ReactMarkdown
-                      remarkPlugins={[remarkGfm]}
-                      components={{
-                        table: ({ ...props }) => (
-                          <div className="my-4 w-full overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800">
-                            <table {...props} />
+                  {(() => {
+                    const parsed =
+                      message.role === "assistant"
+                        ? splitFollowUps(message.content)
+                        : { body: message.content, heading: null, followUps: [] };
+
+                    return (
+                      <>
+                        <div
+                          className={`markdown-content text-sm leading-relaxed ${
+                            message.role === "user"
+                              ? "text-zinc-50 [&_p]:text-zinc-50 [&_strong]:text-white [&_code]:bg-zinc-700 [&_code]:text-zinc-100"
+                              : ""
+                          }`}
+                        >
+                          <ReactMarkdown
+                            remarkPlugins={[remarkGfm]}
+                            components={{
+                              table: ({ ...props }) => (
+                                <div className="my-4 w-full overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800">
+                                  <table {...props} />
+                                </div>
+                              ),
+                            }}
+                          >
+                            {parsed.body}
+                          </ReactMarkdown>
+                        </div>
+
+                        {parsed.followUps.length > 0 && (
+                          <div className="mt-4 pt-1">
+                            <p className="mb-2 text-xs font-medium text-zinc-600 dark:text-zinc-300">
+                              {parsed.heading}
+                            </p>
+                            <div className="flex flex-wrap gap-2">
+                              {parsed.followUps.map((item, idx) => (
+                                <button
+                                  key={idx}
+                                  type="button"
+                                  disabled={isLoading}
+                                  onClick={() => onSendMessage(item.query)}
+                                  className="inline-flex items-center rounded-lg border border-zinc-300 bg-zinc-50 px-3 py-1.5 text-left text-xs font-medium text-zinc-800 transition-colors hover:border-zinc-400 hover:bg-zinc-100 hover:text-zinc-950 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-white"
+                                >
+                                  {item.display}
+                                </button>
+                              ))}
+                            </div>
                           </div>
-                        ),
-                      }}
-                    >
-                      {message.content}
-                    </ReactMarkdown>
-                  </div>
+                        )}
+                      </>
+                    );
+                  })()}
 
                   {/* Footer actions for assistant message */}
                   {message.role === "assistant" && (
