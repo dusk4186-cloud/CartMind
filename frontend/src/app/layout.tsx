@@ -21,8 +21,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} h-full dark`}>
-      <body className="min-h-full bg-[#0f1117] text-[#f8fafc] font-sans antialiased flex flex-col">
+    <html lang="en" className={`${inter.variable} h-full dark`} suppressHydrationWarning>
+      <body className="min-h-full bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] font-sans antialiased flex flex-col">
         {children}
         <SpeedInsights />
       </body>

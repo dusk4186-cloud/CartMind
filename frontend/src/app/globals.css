@@ -1,20 +1,22 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  /* Design Tokens — Linear / Raycast Minimal Monochrome */
-  --color-bg-primary: #09090b;
-  --color-bg-secondary: #121215;
-  --color-bg-card: #18181b;
-  --color-bg-card-hover: #222226;
-  --color-border: #27272a;
-  --color-border-subtle: #1e1e22;
-  --color-text-primary: #fafafa;
-  --color-text-muted: #a1a1aa;
-  --color-action-primary: #fafafa;
-  --color-action-hover: #e4e4e7;
-  --color-action-emerald: #10b981;
-  --color-accent-amber: #f59e0b;
-  --color-accent-rose: #f43f5e;
+  /* Design Tokens — Light Theme (Default when .dark is absent) */
+  --color-bg-primary: #f8fafc;
+  --color-bg-secondary: #ffffff;
+  --color-bg-card: #ffffff;
+  --color-bg-card-hover: #f1f5f9;
+  --color-border: #e2e8f0;
+  --color-border-subtle: #edf2f7;
+  --color-text-primary: #0f172a;
+  --color-text-muted: #475569;
+  --color-action-primary: #0f172a;
+  --color-action-hover: #1e293b;
+  --color-action-emerald: #059669;
+  --color-accent-amber: #d97706;
+  --color-accent-rose: #e11d48;
 
   /* Typography Scale */
   --font-size-micro: 10px;
@@ -30,6 +32,23 @@
   --space-md: 16px;
   --space-lg: 24px;
   --space-xl: 32px;
+}
+
+.dark {
+  /* Design Tokens — Linear / Raycast Minimal Monochrome Dark */
+  --color-bg-primary: #09090b;
+  --color-bg-secondary: #121215;
+  --color-bg-card: #18181b;
+  --color-bg-card-hover: #222226;
+  --color-border: #27272a;
+  --color-border-subtle: #1e1e22;
+  --color-text-primary: #fafafa;
+  --color-text-muted: #b4b4bc;
+  --color-action-primary: #fafafa;
+  --color-action-hover: #e4e4e7;
+  --color-action-emerald: #10b981;
+  --color-accent-amber: #f59e0b;
+  --color-accent-rose: #f43f5e;
 }
 
 body {
@@ -48,14 +67,14 @@ body {
   background: var(--color-bg-primary);
 }
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: var(--color-border);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: #64748b;
 }
 
-/* Markdown Table Styling — Crisp Monochromatic Hairline Borders */
+/* Markdown Table Styling — Theme-Aware Crisp Hairline Borders */
 .markdown-content table {
   width: 100%;
   border-collapse: collapse;
@@ -63,8 +82,8 @@ body {
 }
 
 .markdown-content th {
-  background-color: #16161a;
-  color: #fafafa;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
   font-weight: 600;
   padding: 10px 12px;
   text-align: left;
@@ -74,7 +93,7 @@ body {
 .markdown-content td {
   padding: 10px 12px;
   border-bottom: 1px solid var(--color-border-subtle);
-  color: #d4d4d8;
+  color: var(--color-text-primary);
   vertical-align: top;
   line-height: 1.5;
 }
@@ -84,17 +103,17 @@ body {
 }
 
 .markdown-content tr:nth-child(even) {
-  background-color: rgba(255, 255, 255, 0.015);
+  background-color: rgba(128, 128, 128, 0.04);
 }
 
 .markdown-content tr:hover {
-  background-color: rgba(255, 255, 255, 0.03);
+  background-color: rgba(128, 128, 128, 0.08);
 }
 
 .markdown-content h1,
 .markdown-content h2,
 .markdown-content h3 {
-  color: #fafafa;
+  color: var(--color-text-primary);
   font-weight: 600;
   margin-top: 16px;
   margin-bottom: 8px;
@@ -129,13 +148,13 @@ body {
 }
 
 .markdown-content strong {
-  color: #ffffff;
+  color: var(--color-text-primary);
   font-weight: 600;
 }
 
 .markdown-content code {
-  background-color: #27272a;
-  color: #e4e4e7;
+  background-color: var(--color-border);
+  color: var(--color-text-primary);
   padding: 2px 6px;
   border-radius: 4px;
   font-size: 12px;

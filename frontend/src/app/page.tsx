@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
+import { ExternalLink } from "lucide-react";
 import { Header } from "../components/Header";
 import { Sidebar } from "../components/Sidebar";
 import { ChatArea } from "../components/ChatArea";
@@ -21,11 +22,27 @@ export default function Home() {
   const [isBackendOnline, setIsBackendOnline] = useState<boolean>(false);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState<boolean>(false);
   const [generalError, setGeneralError] = useState<string | null>(null);
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
 
   // Chat state
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isChatLoading, setIsChatLoading] = useState<boolean>(false);
   const [initialPrompt, setInitialPrompt] = useState<string | undefined>(undefined);
+
+  // Hydrate theme from localStorage on mount
+  useEffect(() => {
+    const saved = window.localStorage.getItem("cartmind-theme");
+    const initialTheme: "dark" | "light" = saved === "light" ? "light" : "dark";
+    setTheme(initialTheme);
+    document.documentElement.classList.toggle("dark", initialTheme === "dark");
+  }, []);
+
+  const handleToggleTheme = () => {
+    const next: "dark" | "light" = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.classList.toggle("dark", next === "dark");
+    window.localStorage.setItem("cartmind-theme", next);
+  };
 
   // Check health and fetch products on mount
   const initialize = useCallback(async () => {
@@ -151,12 +168,14 @@ export default function Home() {
   };
 
   return (
-    <div className="flex h-[100dvh] w-screen flex-col overflow-hidden bg-[#09090b] text-[#fafafa]">
+    <div className="flex h-[100dvh] w-screen flex-col overflow-hidden bg-zinc-50 text-zinc-950 dark:bg-[#09090b] dark:text-[#fafafa] transition-colors">
       {/* Top Header */}
       <Header
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         isBackendOnline={isBackendOnline}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
       />
 
       {/* General Error Banner */}
@@ -201,6 +220,23 @@ export default function Home() {
           <SentimentTab />
         )}
       </div>
+
+      {/* Footer */}
+      <footer className="shrink-0 border-t border-zinc-200 bg-white px-4 py-2 dark:border-[#27272a] dark:bg-[#09090b] transition-colors">
+        <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-2 text-xs text-zinc-600 dark:text-zinc-300">
+          <span>Prototype: sample data, not real prices</span>
+          <a
+            href="https://cartmind-ldonwp6c2dyc9unjjfedck.streamlit.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-medium text-zinc-700 transition-colors hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 rounded dark:text-zinc-300 dark:hover:text-white"
+            title="Open Streamlit Live Deployment"
+          >
+            <span>Streamlit Cloud</span>
+            <ExternalLink className="h-3 w-3" />
+          </a>
+        </div>
+      </footer>
     </div>
   );
 }
